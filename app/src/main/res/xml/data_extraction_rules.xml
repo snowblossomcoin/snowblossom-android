@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12+ Data Extraction Rules:
+  Strictly whitelist ONLY filesDir/synced_wallets for E2E-encrypted Google
+  cloud backup and device-to-device transfer. Device-Locked Vault wallets live
+  in noBackupFilesDir/device_wallets and are excluded from all extraction paths.
+-->
+<data-extraction-rules>
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
+        <include domain="file" path="synced_wallets" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="synced_wallets" />
+    </device-transfer>
+</data-extraction-rules>

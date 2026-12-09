@@ -1,21 +1,25 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Keep BouncyCastle providers & PQC SPI classes loaded via reflection by JCA
+-keep class org.bouncycastle.** { *; }
+-dontwarn org.bouncycastle.**
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Keep SnowBlossom & DuckUtil classes (includes reflection & protobuf descriptors)
+-keep class snowblossom.** { *; }
+-keep class duckutil.** { *; }
+-dontwarn snowblossom.**
+-dontwarn duckutil.**
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# Keep Protobuf & gRPC ServiceLoader providers
+-keep class com.google.protobuf.** { *; }
+-keep class io.grpc.** { *; }
+-dontwarn io.grpc.**
+-dontwarn com.google.protobuf.**
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Keep bitcoinj & scrypt
+-keep class org.bitcoinj.crypto.** { *; }
+-keep class com.lambdaworks.** { *; }
+-dontwarn org.bitcoinj.**
+-dontwarn com.lambdaworks.**
+-dontwarn javax.annotation.**
+-dontwarn com.google.errorprone.**
+-dontwarn org.slf4j.**
+-dontwarn net.minidev.json.**

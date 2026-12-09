@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 8–11 Auto Backup rules:
+  ONLY wallets explicitly placed in filesDir/synced_wallets are eligible for
+  Google Account Auto Backup. Device-Locked Vault wallets live in
+  noBackupFilesDir/device_wallets and are NEVER backed up.
+-->
+<full-backup-content>
+    <include domain="file" path="synced_wallets" />
+</full-backup-content>

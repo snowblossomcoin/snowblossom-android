@@ -1,10 +1,24 @@
+# Gradle & build outputs
+.gradle/
+build/
+app/build/
+.kotlin/
+.cxx/
+.externalNativeBuild/
+captures/
+
+# Synced SnowBlossom Bazel jars (re-generated via scripts/sync-snowblossom-core.sh)
+app/libs/*.jar
+
+# Local environment & IDE files
+local.properties
 *.iml
-.gradle
-/local.properties
-/.idea/workspace.xml
-/.idea/libraries
+.idea/
 .DS_Store
-/build
-/captures
-.externalNativeBuild
-/app/libs/SnowBlossomClient_and.jar
+*.hprof
+
+# Signing keys & packaged binaries
+*.keystore
+*.jks
+*.apk
+*.aab
